@@ -1,0 +1,98 @@
+.item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition),
+    transform 120ms ease;
+  animation: slideUp 0.35s ease both;
+  outline: none;
+}
+
+.item:hover {
+  box-shadow: 0 2px 14px var(--color-shadow-md);
+  transform: translateY(-1px);
+}
+
+.item:active {
+  transform: translateY(0);
+}
+
+.item:focus-visible {
+  box-shadow: 0 0 0 3px rgba(122, 158, 192, 0.22);
+  border-color: var(--color-accent);
+}
+
+/* Completed state */
+.completed {
+  background: var(--color-accent-light);
+  border-color: transparent;
+}
+
+.completed:hover {
+  box-shadow: 0 2px 12px rgba(122, 158, 192, 0.15);
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Circle */
+.check {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid var(--color-border);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--transition), border-color var(--transition);
+  background: transparent;
+}
+
+.completed .check {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  animation: popCheck 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes popCheck {
+  from { transform: scale(0.6); }
+  to   { transform: scale(1); }
+}
+
+.checkIcon {
+  width: 13px;
+  height: 13px;
+  color: #fff;
+  animation: drawCheck 0.2s ease both 0.05s;
+}
+
+@keyframes drawCheck {
+  from { opacity: 0; transform: scale(0.5); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* Name */
+.name {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  transition: color var(--transition), opacity var(--transition);
+  flex: 1;
+  letter-spacing: 0.005em;
+}
+
+.completed .name {
+  color: var(--color-accent);
+}
